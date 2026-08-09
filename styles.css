@@ -13,6 +13,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+.contact-form { scroll-margin-top: 110px; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
 .landing-page { height: 100svh; overflow: hidden; background: #e8f3ef; }
 img { display: block; width: 100%; }

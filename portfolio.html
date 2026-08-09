@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260809-1">
+  <link rel="stylesheet" href="styles.css?v=20260809-2">
   <script src="gallery-data.js?v=20260808-24" defer></script>
   <script src="app.js?v=20260808-24" defer></script>
   <script src="shopify-buy.js?v=20260808-24" defer></script>
@@ -30,7 +30,7 @@
       <a href="#shop">Shop</a>
       <a href="#about">About</a>
       <a href="#resume">Resume</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact-form">Contact</a>
     </nav>
   </header>
 
@@ -112,7 +112,7 @@
             <h3>Commission a painting</h3>
             <p>Work directly with Paula to create a meaningful landscape, seascape, wildlife study, floral, still life, or portrait.</p>
           </div>
-          <a class="button button-light" href="#contact">Start a conversation</a>
+          <a class="button button-light" href="#contact-form">Start a conversation</a>
         </article>
       </div>
     </section>
@@ -149,7 +149,7 @@
       </div>
       <div class="contact-copy">
         <p>Interested in a commissioned painting or have a question? Send Paula a message below.</p>
-        <form class="contact-form" name="art-inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="contact-form" id="contact-form" name="art-inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="art-inquiry">
           <p class="form-hidden">
             <label>Do not fill this out if you are human: <input name="bot-field"></label>
