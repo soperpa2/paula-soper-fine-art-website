@@ -61,10 +61,16 @@ h3 { margin-bottom: 14px; font-size: clamp(2rem, 3vw, 3.2rem); letter-spacing: -
 .light-link { color: var(--white); }
 .section-pad { padding: clamp(85px, 11vw, 170px) clamp(22px, 7vw, 120px); }
 .inner-page-main { padding-top: 82px; }
-.page-intro { position: relative; overflow: hidden; background: linear-gradient(135deg, #f8f2fb 0%, #edf9f6 58%, #fff 100%); }
-.page-intro::after { position: absolute; right: -8vw; bottom: -22vw; width: 48vw; height: 48vw; border: 1px solid rgba(66,188,169,.22); border-radius: 50%; content: ""; }
-.page-intro h1 { position: relative; z-index: 1; max-width: 950px; margin-bottom: 30px; color: var(--ink); }
-.page-intro .lead { position: relative; z-index: 1; margin-left: 0; }
+.page-intro { position: relative; isolation: isolate; overflow: hidden; background: #f8f5fa; }
+.page-intro::before { position: absolute; inset: 0; z-index: 0; background-image: var(--page-wave); background-position: var(--page-wave-position, center); background-size: cover; content: ""; opacity: .32; }
+.page-intro::after { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.79) 58%, rgba(255,255,255,.62) 100%); content: ""; }
+.page-intro > * { position: relative; z-index: 2; }
+.page-intro h1 { max-width: 950px; margin-bottom: 30px; color: var(--ink); }
+.page-intro .lead { margin-left: 0; }
+.page-intro-shop { --page-wave: url("assets/paintings/wave-cresting.jpg"); --page-wave-position: center 43%; }
+.page-intro-about { --page-wave: url("assets/paintings/wave-green-curl.jpg"); --page-wave-position: center 48%; }
+.page-intro-resume { --page-wave: url("assets/paintings/wave-sandy-spray.jpg"); --page-wave-position: center 45%; }
+.page-intro-contact { --page-wave: url("assets/paintings/wave-spray.jpg"); --page-wave-position: center 42%; }
 .contact-page-intro { padding-bottom: clamp(70px, 8vw, 120px); }
 .contact-page-content { background: var(--white); }
 .contact-page-content .contact-copy { width: min(100%, 720px); margin: 0 auto; padding-top: 0; }
@@ -187,6 +193,8 @@ h3 { margin-bottom: 14px; font-size: clamp(2rem, 3vw, 3.2rem); letter-spacing: -
   .site-header { min-height: 70px; }
   .inner-page-main { padding-top: 70px; }
   .page-intro { padding-top: 70px; padding-bottom: 65px; }
+  .page-intro::before { opacity: .26; }
+  .page-intro::after { background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.82) 100%); }
   .page-intro h1 { font-size: clamp(3.15rem, 15vw, 4.5rem); }
   .hero-content { width: 100%; padding-right: 24px; padding-bottom: 100px; padding-left: 24px; }
   .hero-caption { display: none; }
@@ -207,7 +215,7 @@ h3 { margin-bottom: 14px; font-size: clamp(2rem, 3vw, 3.2rem); letter-spacing: -
   .collection-dock { right: 0; bottom: 0; left: 0; grid-template-columns: repeat(5, 155px); border-bottom: 0; }
   .collection-dock { width: 100%; max-width: 100vw; }
   .collection-dock a { padding: 14px 16px; }
-  .filters { justify-content: flex-start; }
+  .filters { justify-content: flex-start; flex-wrap: wrap; overflow-x: visible; }
 }
 
 @media (prefers-reduced-motion: reduce) {
