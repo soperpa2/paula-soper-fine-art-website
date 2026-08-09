@@ -13,10 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20260809-2">
+  <link rel="stylesheet" href="styles.css?v=20260809-3">
   <script src="gallery-data.js?v=20260808-24" defer></script>
   <script src="app.js?v=20260809-1" defer></script>
-  <script src="shopify-buy.js?v=20260808-24" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,21 +26,21 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="#gallery">Gallery</a>
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
-      <a href="#resume">Resume</a>
-      <a href="#contact-form">Contact</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/paintings/wave-emerald.jpg" alt="Emerald Wave, an acrylic painting by Paula Soper">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
+    <section class="hero portfolio-hero" id="home" aria-labelledby="hero-title">
+      <img class="landing-art" src="assets/paintings/wave-emerald.jpg" alt="Emerald Wave, an acrylic painting by Paula Soper">
+      <div class="landing-shade"></div>
+      <div class="landing-copy">
         <p class="eyebrow">Expressionist painter</p>
-        <h1 id="hero-title">The natural world, felt in color.</h1>
-        <p>Original paintings in pastel, oil, acrylic, watercolor, and gouache - created in the studio and in the open air.</p>
+        <h1 id="hero-title">The natural world,<br><em>felt in color.</em></h1>
+        <p>Original paintings shaped by changing light, atmosphere, and a lifelong connection to wild places.</p>
       </div>
       <nav class="collection-dock" aria-label="Explore artwork collections">
         <a href="?category=seascape#gallery">
@@ -60,7 +59,7 @@
           <strong>View all</strong>
         </a>
       </nav>
-      <p class="hero-caption">Emerald Wave, Acrylic</p>
+      <p class="landing-caption">Emerald Wave, Acrylic</p>
     </section>
 
     <section class="intro section-pad" aria-labelledby="intro-title">
@@ -89,96 +88,6 @@
       <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
     </section>
 
-    <section class="shop section-pad" id="shop" aria-labelledby="shop-title">
-      <div class="section-heading shop-heading">
-        <div>
-          <p class="eyebrow sand">Shop the work</p>
-          <h2 id="shop-title">Art to collect. Art to create.</h2>
-        </div>
-        <p>Browse available original paintings or begin a conversation about a commissioned work.</p>
-      </div>
-      <div class="shop-grid">
-        <article class="shopify-collection-panel">
-          <div class="collection-intro">
-            <p class="eyebrow teal">Original art</p>
-            <h3>Available paintings</h3>
-            <p>Purchase one-of-a-kind original work. Paintings that are no longer available remain visible in the Gallery as examples of Paula's practice.</p>
-          </div>
-          <div id="collection-component-1785960852884" aria-label="Available original paintings"></div>
-        </article>
-        <article class="commission-card">
-          <div>
-            <p class="eyebrow sand">Made for you</p>
-            <h3>Commission a painting</h3>
-            <p>Work directly with Paula to create a meaningful landscape, seascape, wildlife study, floral, still life, or portrait.</p>
-          </div>
-          <a class="button button-light" href="#contact-form">Start a conversation</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="about section-pad" id="about" aria-labelledby="about-title">
-      <div class="about-image-wrap">
-        <img src="assets/paintings/sailboat-sunset.jpg" alt="Sailboat at sunset, oil painting by Paula Soper" loading="lazy">
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow teal">About the artist</p>
-        <h2 id="about-title">A lifelong conversation with color and nature.</h2>
-        <p>Paula Soper is a multidisciplinary expressionist artist working in pastel, oil, watercolor, gouache, acrylic, charcoal, fiber arts, and ceramics. Her paintings blend bold mark-making with a sensitivity to atmosphere and mood.</p>
-        <p>With 10 years of studio and plein-air painting practice and 15 years of experience in both fiber arts and ceramics, Paula's work explores light, color, texture, and form across paintings, original art quilts, and functional and sculptural pottery.</p>
-        <p>Paula is an Associate Member of the Oil Painters of America and the Pastel Society of America. Her work has been shown in galleries from Idaho to Cape Cod, including the Cape Cod Museum of Art.</p>
-      </div>
-    </section>
-
-    <section class="resume section-pad" id="resume" aria-labelledby="resume-title">
-      <div>
-        <p class="eyebrow sand">Experience & recognition</p>
-        <h2 id="resume-title">Artist Resume</h2>
-        <p>Review Paula's studio practice, exhibitions, professional affiliations, formal training, and experience across painting, ceramics, and fiber arts.</p>
-      </div>
-      <div class="resume-actions">
-        <a class="button button-light" href="assets/documents/Paula-Soper-Fine-Art-Resume.pdf" target="_blank" rel="noopener">View Resume</a>
-        <a class="text-link light-link" href="assets/documents/Paula-Soper-Fine-Art-Resume.pdf" download>Download PDF</a>
-      </div>
-    </section>
-
-    <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Get in touch</h2>
-      </div>
-      <div class="contact-copy">
-        <p>Interested in a commissioned painting or have a question? Send Paula a message below.</p>
-        <form class="contact-form" id="contact-form" name="art-inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="art-inquiry">
-          <p class="form-hidden">
-            <label>Do not fill this out if you are human: <input name="bot-field"></label>
-          </p>
-          <div class="form-field">
-            <label for="contact-name">Name</label>
-            <input id="contact-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="form-field">
-            <label for="contact-email">Email</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <fieldset class="form-field inquiry-options">
-            <legend>How can Paula help?</legend>
-            <label><input type="radio" name="inquiry-type" value="Discuss a commission" required> Discuss a commission</label>
-            <label><input type="radio" name="inquiry-type" value="Ask a question" required> Ask a question</label>
-          </fieldset>
-          <div class="form-field">
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" rows="7" required></textarea>
-          </div>
-          <button class="button button-dark" type="submit">Send message</button>
-        </form>
-        <p class="contact-email-note">Or email Paula directly at <a href="mailto:paulasoperfineart@gmail.com">paulasoperfineart@gmail.com</a>.</p>
-        <div class="social-links">
-          <a href="https://www.instagram.com/paulasoperfineart/">Instagram</a>
-          <a href="https://www.facebook.com/PaulaSoperFineArts/">Facebook</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
