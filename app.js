@@ -4,6 +4,30 @@ const nav = document.querySelector('.main-nav');
 const galleryGrid = document.querySelector('#gallery-grid');
 const filters = [...document.querySelectorAll('.filter')];
 const lightbox = document.querySelector('.lightbox');
+const contactForm = document.querySelector('#contact-form');
+
+function scrollToContact(behavior = 'smooth') {
+  if (!contactForm) return;
+  contactForm.scrollIntoView({ behavior, block: 'start' });
+}
+
+document.querySelectorAll('a[href="#contact-form"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.history.pushState(null, '', '#contact-form');
+    window.requestAnimationFrame(() => scrollToContact());
+  });
+});
+
+if (contactForm && ['#contact', '#contact-form'].includes(window.location.hash)) {
+  const realignContact = () => scrollToContact('auto');
+  window.requestAnimationFrame(realignContact);
+  window.addEventListener('load', () => {
+    realignContact();
+    window.setTimeout(realignContact, 400);
+    window.setTimeout(realignContact, 1400);
+  }, { once: true });
+}
 
 function normalizeTitle(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -148,6 +172,7 @@ async function addShopifyGalleryItems() {
     });
     galleryGrid.dataset.shopifySync = 'complete';
     galleryGrid.dataset.shopifyAdded = String(additions.length);
+    if (['#contact', '#contact-form'].includes(window.location.hash)) scrollToContact('auto');
   } catch (error) {
     galleryGrid.dataset.shopifySync = 'unavailable';
     console.warn('The Shopify gallery could not be refreshed.', error);
