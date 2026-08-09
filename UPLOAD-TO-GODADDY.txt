@@ -1,0 +1,20 @@
+PAULA SOPER FINE ART — GODADDY UPLOAD GUIDE
+
+1. Sign in to GoDaddy and open your Web Hosting / cPanel account.
+2. Open File Manager.
+3. Open the public_html folder for paulasoperfineart.com.
+4. Back up or rename the existing website files before replacing them.
+5. Upload the CONTENTS of this folder—not the containing folder itself—into public_html.
+6. Confirm that index.html is directly inside public_html.
+7. Visit https://paulasoperfineart.com and test Gallery, Shop, Résumé, and Contact.
+
+SHOPIFY
+Available original paintings are displayed through Shopify's embedded Buy Button.
+Visitors remain on Paula Soper Fine Art while browsing and adding work to the cart.
+Shopify handles the secure checkout and keeps availability synchronized.
+
+RESUME
+The website expects this file:
+assets/documents/Paula-Soper-Fine-Art-Resume.pdf
+
+The Word version is also included in the same folder for safekeeping.
