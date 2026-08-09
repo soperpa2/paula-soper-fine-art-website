@@ -37,7 +37,7 @@ window.galleryItems = [
   ["On the High Road to Taos","Pastel","landscape","Desert","desert-adobe-church.jpg"],
   ["Twilight Passing Through the Sage","Pastel","landscape","Desert","desert-twilight-sage.jpg"],
   ["A Desert Storm Gathers Light","Oil","landscape","Desert","desert-storm-over-mesa.jpg"],
-  ["Where the Forest Glows","Pastel","landscape","Mountains & Rivers","forest-creek-golden.jpg"],
+  ["Stream on the Way to Avalanche Lake, Glacier National Park","Pastel","landscape","Mountains & Rivers","forest-creek-golden.jpg"],
   ["The Solstice","Pastel","seascape","Coastal Light","winter-forest-snow.jpg"],
   ["Winter Finds the Creek","Pastel","landscape","Winter","winter-creek.jpg"],
   ["Glacier Sleeps","Pastel","landscape","Winter","winter-river-pines.jpg"],
