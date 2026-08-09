@@ -6,6 +6,12 @@ const filters = [...document.querySelectorAll('.filter')];
 const lightbox = document.querySelector('.lightbox');
 const contactForm = document.querySelector('#contact-form');
 
+function categoryMatchesFilter(itemCategory, filter) {
+  if (filter === 'all') return true;
+  if (filter === 'florals-still-life') return itemCategory === 'florals' || itemCategory === 'still-life';
+  return itemCategory === filter;
+}
+
 document.querySelectorAll('a[href="#top"]').forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
@@ -175,7 +181,7 @@ async function addShopifyGalleryItems() {
     renderGalleryItems(additions);
     const activeCategory = document.querySelector('.filter.active')?.dataset.filter || 'all';
     galleryGrid.querySelectorAll('.art-card').forEach((card) => {
-      card.hidden = activeCategory !== 'all' && card.dataset.category !== activeCategory;
+      card.hidden = !categoryMatchesFilter(card.dataset.category, activeCategory);
     });
     galleryGrid.dataset.shopifySync = 'complete';
     galleryGrid.dataset.shopifyAdded = String(additions.length);
@@ -222,10 +228,10 @@ filters.forEach((filterButton) => {
       button.setAttribute('aria-pressed', String(active));
     });
     galleryGrid?.querySelectorAll('.art-card').forEach((card) => {
-      card.hidden = category !== 'all' && card.dataset.category !== category;
+      card.hidden = !categoryMatchesFilter(card.dataset.category, category);
     });
     galleryGrid?.querySelectorAll('.gallery-group-heading').forEach((heading) => {
-      heading.hidden = category !== 'all' && heading.dataset.category !== category;
+      heading.hidden = !categoryMatchesFilter(heading.dataset.category, category);
     });
   });
 });
@@ -250,7 +256,8 @@ lightbox?.addEventListener('click', (event) => {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-const requestedCategory = new URLSearchParams(window.location.search).get('category');
+const rawRequestedCategory = new URLSearchParams(window.location.search).get('category');
+const requestedCategory = ['florals', 'still-life'].includes(rawRequestedCategory) ? 'florals-still-life' : rawRequestedCategory;
 if (requestedCategory && filters.length) {
   const matchingFilter = filters.find((button) => button.dataset.filter === requestedCategory);
   matchingFilter?.click();

@@ -15,6 +15,5 @@ Shopify handles the secure checkout and keeps availability synchronized.
 
 RESUME
 The website expects this file:
-assets/documents/Paula-Soper-Fine-Art-Resume.pdf
 
 The Word version is also included in the same folder for safekeeping.
