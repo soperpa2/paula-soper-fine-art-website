@@ -18,6 +18,7 @@ window.galleryItems = [
   ["A Pause Among Branches","Pastel","birds","Birds & Owls","tufted-titmouse.jpg"],
   ["Soft Feathers, Winter Light","Pastel","birds","Birds & Owls","female-cardinal.jpg"],
   ["The Quiet Forager","Pastel","birds","Birds & Owls","downy-woodpecker.jpg"],
+  ["A Sip of Summer","Pastel","birds","Birds & Owls","hummingbird-sip-of-summer.jpg"],
   ["Watcher of the White Fields","Pastel","birds","Birds & Owls","lighthouse-night.jpg"],
   ["At the Edge of Foam","Gouache","birds","Shorebirds","seagull-shore.jpg"],
   ["Tidewalker","Gouache","birds","Shorebirds","seagull-wading.jpg"],
