@@ -12,6 +12,7 @@ window.galleryItems = [
   ["Moon Over the Quiet Shore","Pastel","seascape","Coastal Light","moonrise-shore.jpg"],
   ["Strawberry Moon","Pastel","seascape","Lighthouses","snowy-owl.jpg"],
   ["Afterglow","Pastel","seascape","Lighthouses","lighthouse-at-sunset.jpg"],
+  ["Keeper of the Evening Light","Pastel","seascape","Lighthouses","lighthouse-evening-light.jpg"],
   ["A Small Winter Song","Pastel","birds","Birds & Owls","chickadee.jpg"],
   ["Crimson in the Snow","Pastel","birds","Birds & Owls","cardinal-snow.jpg"],
   ["Winter Song","Pastel","birds","Birds & Owls","cardinal-pair-snow.jpg"],
