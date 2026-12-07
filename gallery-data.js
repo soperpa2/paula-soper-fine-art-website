@@ -111,7 +111,7 @@ window.galleryItems = [
   ["Pretty, Pretty Princess", "Acrylic", "portraits", "Animal Portraits", "pretty-pretty-princess.jpg", "20 × 20 in", "stretched canvas"],
   ["Pyramids", "Pastel", "landscape", "Mountains & Rivers", "pyramids.jpg", "12 × 9 in", "paper"],
   ["Sneak-aluki", "Acrylic", "portraits", "Animal Portraits", "sneak-aluki.jpg", "20 × 20 in", "stretched canvas"],
-  ["Still Standing", "Pastel", "landscape", "Autumn", "still-standing.jpg", "12 × 12 in", "paper"],
+  ["Still Standing", "Pastel", "landscape", "Architecture", "still-standing.jpg", "12 × 12 in", "paper"],
   ["Sunday on the Chattahoochee I", "Pastel", "landscape", "Mountains & Rivers", "sunday-on-the-chattahoochee-i.jpg", "12 × 9 in", "paper"],
   ["Sunday on the Chattahoochee II", "Pastel", "landscape", "Mountains & Rivers", "sunday-on-the-chattahoochee-ii.jpg", "9 × 12 in", "paper"],
   ["Supporting characters", "Oil", "still-life", "Harvest & Table", "supporting-characters.jpg", "6 × 6 in", "wood panel"],
