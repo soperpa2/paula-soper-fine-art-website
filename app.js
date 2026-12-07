@@ -47,7 +47,7 @@ function normalizeTitle(title) {
 }
 
 const categoryOrder = ['seascape', 'birds', 'landscape', 'florals', 'still-life', 'portraits'];
-const groupOrder = ['Waves & Open Water', 'Coastal Light', 'Lighthouses', 'Birds & Owls', 'Shorebirds', 'Autumn', 'Winter', 'Mountains & Rivers', 'Grand Canyon', 'Desert', 'Open Skies', 'Sacred Places', 'Water Gardens', 'Garden Flowers', 'Harvest & Table', 'Figures', 'Animal Portraits'];
+const groupOrder = ['Waves & Open Water', 'Coastal Light', 'Lighthouses', 'Birds & Owls', 'Shorebirds', 'Autumn', 'Winter', 'Mountains & Rivers', 'Grand Canyon', 'Desert', 'Open Skies', 'Architecture', 'Sacred Places', 'Water Gardens', 'Garden Flowers', 'Harvest & Table', 'Holiday', 'Figures', 'Animal Portraits'];
 
 function galleryGroup(item) {
   if (item.subgroup) return item.subgroup;
@@ -91,7 +91,7 @@ function createGalleryCard(item, index) {
   card.type = 'button';
   card.dataset.category = item.category;
   card.dataset.title = item.title;
-  card.dataset.medium = item.medium;
+  card.dataset.medium = [item.support ? `${item.medium} on ${item.support}` : item.medium, item.dimensions].filter(Boolean).join(' · ');
   card.dataset.image = item.image;
   const image = document.createElement('img');
   image.src = item.image;
@@ -101,7 +101,7 @@ function createGalleryCard(item, index) {
   const title = document.createElement('strong');
   title.textContent = item.title;
   const medium = document.createElement('em');
-  medium.textContent = item.medium;
+  medium.textContent = card.dataset.medium;
   caption.append(title, medium);
   card.append(image, caption);
   return card;
