@@ -32,6 +32,13 @@
       display: inline-block; width: .48em; height: .48em; margin-inline-start: .35em;
       border-radius: 50%; background: #b52335; vertical-align: .12em;
     }
+    #main > .intro.section-pad { max-width: 100%; padding: clamp(1.15rem, 2.5vw, 2rem) clamp(1rem, 3vw, 3rem); }
+    #main > .intro .eyebrow { margin: 0 0 .35rem; }
+    #main > .intro h2 { max-width: none; margin: 0 0 .45rem; font-size: clamp(1.9rem, 4.2vw, 3.65rem); }
+    #main > .intro .lead { max-width: none; margin: 0; font-size: clamp(1rem, 1.38vw, 1.2rem); line-height: 1.35; text-wrap: pretty; }
+    @media (min-width: 1200px) {
+      #main > .intro h2, #main > .intro .lead { white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
