@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="styles.css?v=20260809-7">
   <script src="gallery-data.js?v=20261206-1" defer></script>
   <script src="app.js?v=20261206-1" defer></script>
+  <style>
+    #gallery { scroll-margin-top: 92px; padding-block-start: 1rem; }
+    #gallery .section-heading { margin-bottom: .85rem; gap: .4rem 1.5rem; align-items: center; }
+    #gallery .section-heading p { margin: 0; }
+    #gallery-title { margin: .15rem 0 0; font-size: clamp(2.4rem, 4.5vw, 4rem); }
+    #gallery .filters { margin-bottom: .9rem; justify-content: flex-start; }
+    #gallery .gallery-grid { row-gap: clamp(1rem, 2vw, 1.75rem); }
+    #gallery .gallery-group-heading { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      #gallery { scroll-margin-top: 82px; padding-block-start: .65rem; }
+      #gallery .section-heading { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
