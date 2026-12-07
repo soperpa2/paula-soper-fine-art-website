@@ -39,6 +39,11 @@
     @media (min-width: 1200px) {
       #main > .intro h2, #main > .intro .lead { white-space: nowrap; }
     }
+    @media (max-width: 900px) {
+      #gallery .art-card > span { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+      #gallery .art-card > span > strong { overflow-wrap: break-word; }
+      #gallery .art-card > span > em { white-space: normal; line-height: 1.4; }
+    }
   </style>
 </head>
 <body>
