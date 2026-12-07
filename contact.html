@@ -10,6 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20260809-6">
   <script src="app.js?v=20260809-2" defer></script>
+  <style>
+    .page-intro.contact-page-intro { min-height: 0; padding-block: 106px 20px; }
+    .contact-page-intro h1 { margin: 0 0 .4rem; font-size: clamp(2.7rem, 6vw, 4.2rem); }
+    .contact-page-intro .lead { font-size: clamp(1.2rem, 2vw, 1.55rem); }
+    .contact-page-content.section-pad { padding-block: 20px 50px; }
+    .contact-page-content #contact-form { scroll-margin-top: 90px; gap: .85rem; }
+    .contact-form .reference-help { margin: 0; font-size: .88rem; }
+    @media (max-width: 700px) {
+      .page-intro.contact-page-intro { padding-block: 86px 16px; }
+      .contact-page-content.section-pad { padding-top: 16px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
