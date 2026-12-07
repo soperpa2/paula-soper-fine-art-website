@@ -47,7 +47,7 @@
 
     <section class="contact-page-content section-pad" aria-label="Contact form">
       <div class="contact-copy">
-        <form class="contact-form" id="contact-form" name="art-inquiry" method="POST" enctype="multipart/form-data" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="contact-form" id="contact-form" name="art-inquiry" method="POST" enctype="multipart/form-data" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="art-inquiry">
           <p class="form-hidden">
             <label>Do not fill this out if you are human: <input name="bot-field"></label>
@@ -77,6 +77,8 @@
             <p class="reference-help" id="reference-help">One JPG, PNG, or WebP image, up to 7 MB. Anyone with the upload link can view the image, so please avoid photos with sensitive information.</p>
           </div>
           <button class="button button-dark" type="submit">Send message</button>
+          <p id="contact-submit-status" role="status" aria-live="polite"></p>
+          <a id="contact-email-draft" href="mailto:paulasoperfineart@gmail.com" hidden>Open an email draft</a>
         </form>
         <p class="contact-email-note">Or email Paula directly at <a href="mailto:paulasoperfineart@gmail.com">paulasoperfineart@gmail.com</a>.</p>
         <div class="social-links">
@@ -101,6 +103,39 @@
           ? 'Choose a JPG, PNG, or WebP image.' : '';
       field.setCustomValidity(error);
       if (error) field.reportValidity();
+    });
+    const inquiryForm = document.getElementById('contact-form');
+    const sendButton = inquiryForm.querySelector('button[type="submit"]');
+    const sendStatus = document.getElementById('contact-submit-status');
+    const emailDraft = document.getElementById('contact-email-draft');
+    inquiryForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const details = new FormData(inquiryForm);
+      emailDraft.hidden = true;
+      sendButton.disabled = true;
+      sendStatus.textContent = 'Sending…';
+      try {
+        const response = await fetch(inquiryForm.action, {
+          method: 'POST',
+          body: details,
+          signal: AbortSignal.timeout(30000)
+        });
+        if (!response.ok) throw new Error('Form submission failed');
+        window.location.assign(inquiryForm.action);
+      } catch {
+        const message = [
+          details.get('message'), '',
+          'Name: ' + details.get('name'),
+          'Reply email: ' + details.get('email')
+        ].join('\n');
+        emailDraft.href = 'mailto:paulasoperfineart@gmail.com?subject='
+          + encodeURIComponent(details.get('inquiry-type') || 'Website inquiry')
+          + '&body=' + encodeURIComponent(message);
+        emailDraft.hidden = false;
+        sendStatus.textContent = 'The form couldn’t confirm delivery. Your message is still here. Open an email draft to send it directly, and attach your reference photo to the email if you selected one.';
+      } finally {
+        sendButton.disabled = false;
+      }
     });
   </script>
 </body>
