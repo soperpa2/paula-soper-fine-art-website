@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="styles.css?v=20260809-6">
   <script src="app.js?v=20260809-2" defer></script>
   <style>
+    .commission-intro.page-intro { min-height: 0; padding-block: 108px 20px; }
+    .commission-intro.page-intro h1 { font-size: clamp(2.6rem, 6vw, 4rem); margin: 0 0 .55rem; }
+    .commission-intro.page-intro p { max-width: 72ch; margin: 0 0 .65rem; line-height: 1.45; }
+    .commission-intro.page-intro .lead { font-size: clamp(1.15rem, 2.2vw, 1.45rem); }
+    .commission-intro .button { align-self: flex-start; }
+    .commission-pricing.section-pad { padding-block: 20px 48px; }
+    .commission-pricing h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 0 0 .4rem; }
+    .commission-pricing p { margin: 0; }
+    .commission-pricing .commission-prices { margin-block: .9rem 1.4rem; }
+    @media (max-width: 700px) {
+      .commission-intro.page-intro { padding-block: 86px 16px; }
+      .commission-pricing.section-pad { padding-top: 16px; }
+    }
     .commission-pricing { max-width: 58rem; margin-inline: auto; }
     .commission-prices { width: 100%; max-width: 42rem; border-collapse: collapse; margin-block: 1.75rem; }
     .commission-prices caption { text-align: left; font-weight: 600; padding-bottom: .65rem; }
@@ -35,7 +48,7 @@
   </header>
 
     <main class="inner-page-main" id="main">
-    <section class="page-intro section-pad" aria-labelledby="commissions-title">
+    <section class="page-intro section-pad commission-intro" aria-labelledby="commissions-title">
       <h1 id="commissions-title">Commissions</h1>
       <p class="lead">I paint seascapes, landscapes, birds and wildlife, florals, still lifes, and portraits, including custom pet portraits. My work is expressionist, with an emphasis on the light, color, and atmosphere that give a place or subject its character. I work in pastel, acrylic, oil, and gouache.</p>
       <p>If you have a favorite place, a beloved pet, or another subject in mind, get in touch and tell me a little about what you’d like me to paint.</p>
