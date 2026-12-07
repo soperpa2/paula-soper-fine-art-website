@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20260809-7">
   <script src="gallery-data.js?v=20261206-1" defer></script>
-  <script src="app.js?v=20261206-1" defer></script>
+  <script src="app.js?v=20261206-shared-cart-4" defer></script>
   <style>
     #gallery { scroll-margin-top: 92px; padding-block-start: 1rem; }
     #gallery .section-heading { margin-bottom: .85rem; gap: .4rem 1.5rem; align-items: center; }
@@ -27,6 +27,10 @@
     @media (max-width: 700px) {
       #gallery { scroll-margin-top: 82px; padding-block-start: .65rem; }
       #gallery .section-heading { grid-template-columns: 1fr; }
+    }
+    .no-purchase-dot {
+      display: inline-block; width: .48em; height: .48em; margin-inline-start: .35em;
+      border-radius: 50%; background: #b52335; vertical-align: .12em;
     }
   </style>
 </head>

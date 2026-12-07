@@ -1,4 +1,4 @@
-﻿const header = document.querySelector('.site-header');
+const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 const galleryGrid = document.querySelector('#gallery-grid');
@@ -78,6 +78,42 @@ function galleryGroup(item) {
   return /cat|dog|chihuahua|saluki/.test(file) ? 'Animal Portraits' : 'Figures';
 }
 
+// Button-only checkout links for the 20 originals approved for sale.
+// Update this mapping when adding artwork; remove entries when sold elsewhere.
+const artworkPurchaseVariants = {
+  "autumn reflection": "68496446259475",
+  "autumn tableau": "68496446456083",
+  "holiday reds": "68496446488851",
+  "plated": "68496446521619",
+  "from artist s point": "68496446554387",
+  "holiday reflections": "68496446587155",
+  "falling to pieces": "68496449339667",
+  "copper bloom": "68496449372435",
+  "into the woods": "68496449405203",
+  "in the light": "68496449437971",
+  "peppermint swirl": "68496449470739",
+  "peppermint ice": "68496449503507",
+  "pyramids": "68496449569043",
+  "still standing": "68496449601811",
+  "sunday on the chattahoochee i": "68496449634579",
+  "supporting characters": "68496449667347",
+  "twilight": "68496449700115",
+  "sunday on the chattahoochee ii": "68496449732883",
+  "trailing light": "68496449765651",
+  "upper falls of the grand canyon of the yellowstone": "68496449798419"
+};
+const purchaseStoreDomain = 'paulasoperfineart.myshopify.com';
+
+function addNoPurchaseDot(title, artworkTitle) {
+  if (Object.hasOwn(artworkPurchaseVariants, normalizeTitle(artworkTitle))) return;
+  const dot = document.createElement('span');
+  dot.className = 'no-purchase-dot';
+  dot.setAttribute('role', 'img');
+  dot.setAttribute('aria-label', 'Not available for online purchase');
+  dot.title = 'Not available for online purchase';
+  title.append(dot);
+}
+
 function createGalleryCard(item, index) {
   const card = document.createElement('button');
   const shape = index % 9 === 0 ? ' tall' : index % 7 === 0 ? ' wide' : '';
@@ -100,6 +136,7 @@ function createGalleryCard(item, index) {
   const caption = document.createElement('span');
   const title = document.createElement('strong');
   title.textContent = item.title;
+  addNoPurchaseDot(title, item.title);
   const medium = document.createElement('em');
   medium.textContent = card.dataset.medium;
   caption.append(title, medium);
@@ -148,52 +185,8 @@ function mediumFromProduct(product) {
   return medium || 'Original Painting';
 }
 
-async function addShopifyGalleryItems() {
-  if (!galleryGrid) return;
-  const query = `query GalleryCollection($id: ID!) {
-    collection(id: $id) {
-      products(first: 100) {
-        nodes { title productType tags images(first: 1) { nodes { url altText } } }
-      }
-    }
-  }`;
-  try {
-    const response = await fetch('https://yjn0dd-ht.myshopify.com/api/2026-07/graphql.json', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Shopify-Storefront-Access-Token': '7dac9ec63c05444025924ebebde463f5'
-      },
-      body: JSON.stringify({ query, variables: { id: 'gid://shopify/Collection/684974473376' } })
-    });
-    if (!response.ok) throw new Error(`Shopify returned ${response.status}`);
-    const payload = await response.json();
-    const products = payload.data?.collection?.products?.nodes || [];
-    const existing = new Set([...galleryGrid.querySelectorAll('.art-card')].map((card) => normalizeTitle(card.dataset.title)));
-    const additions = products
-      .filter((product) => product.images.nodes[0] && !existing.has(normalizeTitle(product.title)))
-      .map((product) => ({
-        title: product.title,
-        medium: mediumFromProduct(product),
-        category: categoryFromProduct(product),
-        image: product.images.nodes[0].url
-      }));
-    renderGalleryItems(additions);
-    const activeCategory = document.querySelector('.filter.active')?.dataset.filter || 'all';
-    galleryGrid.querySelectorAll('.art-card').forEach((card) => {
-      card.hidden = !categoryMatchesFilter(card.dataset.category, activeCategory);
-    });
-    galleryGrid.dataset.shopifySync = 'complete';
-    galleryGrid.dataset.shopifyAdded = String(additions.length);
-    if (['#contact', '#contact-form'].includes(window.location.hash)) scrollToContact('auto');
-  } catch (error) {
-    galleryGrid.dataset.shopifySync = 'unavailable';
-    console.warn('The Shopify gallery could not be refreshed.', error);
-  }
-}
-
+// Gallery data is maintained locally; do not import artwork from the previous store.
 if (galleryGrid && Array.isArray(window.galleryItems)) renderGalleryItems(window.galleryItems, true);
-addShopifyGalleryItems();
 
 function updateHeader() {
   if (!header || document.body.classList.contains('landing-page')) return;
@@ -242,7 +235,9 @@ galleryGrid?.addEventListener('click', (event) => {
     const image = lightbox.querySelector('img');
     image.src = card.dataset.image;
     image.alt = card.querySelector('img').alt;
-    lightbox.querySelector('strong').textContent = card.dataset.title;
+    const lightboxTitle = lightbox.querySelector('strong');
+    lightboxTitle.textContent = card.dataset.title;
+    addNoPurchaseDot(lightboxTitle, card.dataset.title);
     lightbox.querySelector('span').textContent = card.dataset.medium;
     lightbox.showModal();
   }
@@ -251,6 +246,144 @@ galleryGrid?.addEventListener('click', (event) => {
 lightbox?.querySelector('.lightbox-close')?.addEventListener('click', () => lightbox.close());
 lightbox?.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
+});
+
+
+// This cart stores selections only. Shopify checks price and availability at checkout.
+const artworkCartKey = 'paula-art-cart-5ggta1-8m-v1';
+const allowedArtworkVariants = new Set(Object.values(artworkPurchaseVariants));
+let selectedArtworkIds = [];
+try {
+  const saved = JSON.parse(sessionStorage.getItem(artworkCartKey) || '[]');
+  if (Array.isArray(saved)) selectedArtworkIds = [...new Set(saved.filter(id => allowedArtworkVariants.has(id)))];
+} catch (_) { /* Browsing still works when browser storage is unavailable. */ }
+const artworkTitles = new Map();
+(window.galleryItems || []).forEach(item => {
+  const id = artworkPurchaseVariants[normalizeTitle(item.title)];
+  if (id) artworkTitles.set(id, item.title);
+});
+const artworkButtonStyle = 'padding:12px 20px;background:#172826;color:#fff;border:0;cursor:pointer;font:600 14px Inter,Arial,sans-serif;';
+let cartToggle;
+let cartDialog;
+let cartList;
+let cartCheckout;
+let cartStatus;
+let artworkCartReturnFocus;
+
+function saveArtworkCart() {
+  try { sessionStorage.setItem(artworkCartKey, JSON.stringify(selectedArtworkIds)); } catch (_) {}
+}
+
+function renderArtworkCart() {
+  if (!cartToggle) return;
+  cartToggle.textContent = 'View cart (' + selectedArtworkIds.length + ')';
+  cartList.replaceChildren();
+  if (!selectedArtworkIds.length) {
+    const empty = document.createElement('p');
+    empty.textContent = 'Your cart is empty.';
+    cartList.append(empty);
+  }
+  selectedArtworkIds.forEach(id => {
+    const row = document.createElement('li');
+    row.style.cssText = 'margin:16px 0;display:flex;align-items:center;gap:16px;justify-content:space-between;';
+    const name = document.createElement('span');
+    name.textContent = (artworkTitles.get(id) || 'Original artwork') + ' · Quantity 1';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', 'Remove ' + (artworkTitles.get(id) || 'artwork') + ' from cart');
+    remove.addEventListener('click', () => {
+      const index = selectedArtworkIds.indexOf(id);
+      selectedArtworkIds = selectedArtworkIds.filter(value => value !== id);
+      saveArtworkCart();
+      renderArtworkCart();
+      cartStatus.textContent = (artworkTitles.get(id) || 'Artwork') + ' removed.';
+      const buttons = cartList.querySelectorAll('button');
+      (buttons[Math.min(index, buttons.length - 1)] || cartDialog.querySelector('button')).focus();
+    });
+    row.append(name, remove);
+    cartList.append(row);
+  });
+  cartCheckout.hidden = selectedArtworkIds.length === 0;
+  cartCheckout.style.display = selectedArtworkIds.length ? 'inline-block' : 'none';
+  if (selectedArtworkIds.length) {
+    cartCheckout.href = 'https://' + purchaseStoreDomain + '/cart/' + selectedArtworkIds.map(id => id + ':1').join(',') + '?skip_shop_pay=true';
+  } else cartCheckout.removeAttribute('href');
+}
+
+function openArtworkCart() {
+  artworkCartReturnFocus = lightbox?.open ? galleryGrid?.querySelector('.art-card:focus') : document.activeElement;
+  if (lightbox?.open) lightbox.close();
+  renderArtworkCart();
+  cartDialog.showModal();
+}
+
+if (galleryGrid && lightbox) {
+  cartToggle = document.createElement('button');
+  cartToggle.type = 'button';
+  cartToggle.style.cssText = artworkButtonStyle + 'position:fixed;right:20px;bottom:20px;z-index:1000;';
+  cartToggle.setAttribute('aria-haspopup', 'dialog');
+  cartToggle.addEventListener('click', openArtworkCart);
+  cartDialog = document.createElement('dialog');
+  cartDialog.setAttribute('aria-labelledby', 'artwork-cart-title');
+  cartDialog.style.cssText = 'width:min(560px,90vw);max-height:85vh;overflow:auto;padding:24px;border:1px solid #67706e;background:#fff;color:#172826;';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Continue browsing';
+  close.addEventListener('click', () => cartDialog.close());
+  const heading = document.createElement('h2');
+  heading.id = 'artwork-cart-title';
+  heading.textContent = 'Your artwork cart';
+  cartList = document.createElement('ul');
+  cartList.style.cssText = 'list-style:none;padding:0;';
+  const notice = document.createElement('p');
+  notice.textContent = 'One of each original. Artwork is not reserved in your cart. Current prices, availability, shipping, and taxes are confirmed at checkout.';
+  cartStatus = document.createElement('p');
+  cartStatus.setAttribute('role', 'status');
+  cartStatus.setAttribute('aria-live', 'polite');
+  cartCheckout = document.createElement('a');
+  cartCheckout.textContent = 'Checkout';
+  cartCheckout.style.cssText = artworkButtonStyle + 'text-decoration:none;';
+  cartDialog.append(close, heading, cartList, notice, cartStatus, cartCheckout);
+  cartDialog.addEventListener('click', event => { if (event.target === cartDialog) cartDialog.close(); });
+  cartDialog.addEventListener('close', () => {
+    if (artworkCartReturnFocus?.isConnected) artworkCartReturnFocus.focus();
+    else cartToggle.focus();
+  });
+  document.body.append(cartToggle, cartDialog);
+  renderArtworkCart();
+}
+
+function updateArtworkPurchase(card) {
+  if (!lightbox) return;
+  const caption = lightbox.querySelector('div');
+  if (!caption) return;
+  let purchase = caption.querySelector('.artwork-purchase');
+  if (!purchase) {
+    purchase = document.createElement('button');
+    purchase.type = 'button';
+    purchase.className = 'artwork-purchase';
+    purchase.style.cssText = artworkButtonStyle + 'margin-top:16px;';
+    caption.append(purchase);
+  }
+  const variantId = artworkPurchaseVariants[normalizeTitle(card.dataset.title)];
+  purchase.hidden = !variantId;
+  purchase.style.display = variantId ? 'inline-block' : 'none';
+  purchase.onclick = null;
+  if (!variantId) return;
+  purchase.textContent = selectedArtworkIds.includes(variantId) ? 'View in cart' : 'Add to cart';
+  purchase.setAttribute('aria-label', 'Add or view ' + card.dataset.title + ' in your cart');
+  purchase.onclick = () => {
+    if (!selectedArtworkIds.includes(variantId)) selectedArtworkIds.push(variantId);
+    saveArtworkCart();
+    openArtworkCart();
+    cartStatus.textContent = card.dataset.title + ' is in your cart.';
+  };
+}
+
+galleryGrid?.addEventListener('click', (event) => {
+  const card = event.target.closest('.art-card');
+  if (card) updateArtworkPurchase(card);
 });
 
 const year = document.querySelector('#year');
