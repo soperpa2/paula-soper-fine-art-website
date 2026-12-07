@@ -117,7 +117,8 @@ window.galleryItems = [
   ["Supporting characters", "Oil", "still-life", "Harvest & Table", "supporting-characters.jpg", "6 × 6 in", "wood panel"],
   ["Trailing Light", "Pastel", "landscape", "Mountains & Rivers", "trailing-light.jpg", "12 × 9 in", "paper"],
   ["Twilight", "Pastel", "landscape", "Architecture", "twilight.jpg", "12 × 9 in", "paper"],
-  ["Upper Falls of the Grand Canyon of the Yellowstone", "Oil", "landscape", "Mountains & Rivers", "upper-falls-of-the-grand-canyon-of-the-yellowstone.jpg", "11 × 14 in", "canvas panel"]
+  ["Upper Falls of the Grand Canyon of the Yellowstone", "Oil", "landscape", "Mountains & Rivers", "upper-falls-of-the-grand-canyon-of-the-yellowstone.jpg", "11 × 14 in", "canvas panel"],
+  ["Dairyland", "Oil", "landscape", "Architecture", "dairyland.jpg", "12 × 12 in", "canvas panel"]
 ].map(([title, medium, category, subgroup, file, dimensions, support]) => ({
   title,
   medium,
