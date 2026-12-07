@@ -47,7 +47,7 @@
 
     <section class="contact-page-content section-pad" aria-label="Contact form">
       <div class="contact-copy">
-        <form class="contact-form" id="contact-form" name="art-inquiry" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="contact-form" id="contact-form" name="art-inquiry" method="POST" enctype="multipart/form-data" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="art-inquiry">
           <p class="form-hidden">
             <label>Do not fill this out if you are human: <input name="bot-field"></label>
@@ -69,6 +69,13 @@
             <label for="contact-message">Message</label>
             <textarea id="contact-message" name="message" rows="7" required></textarea>
           </div>
+          <div class="form-field">
+            <label for="reference-image">Reference image (optional)</label>
+            <input id="reference-image" name="reference-image" type="file"
+                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                   aria-describedby="reference-help">
+            <p class="reference-help" id="reference-help">One JPG, PNG, or WebP image, up to 7 MB. Anyone with the upload link can view the image, so please avoid photos with sensitive information.</p>
+          </div>
           <button class="button button-dark" type="submit">Send message</button>
         </form>
         <p class="contact-email-note">Or email Paula directly at <a href="mailto:paulasoperfineart@gmail.com">paulasoperfineart@gmail.com</a>.</p>
@@ -84,5 +91,17 @@
     <span>Copyright <span id="year">2026</span> Paula Soper Fine Art</span>
     <a href="#top">Back to top</a>
   </footer>
+  <script>
+    const field = document.getElementById('reference-image');
+    field.addEventListener('change', () => {
+      const file = field.files[0];
+      const error = file && file.size > 7000000 ? 'Choose an image that is 7 MB or smaller.'
+        : file && (!/\.(jpe?g|png|webp)$/i.test(file.name) ||
+          (file.type && !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)))
+          ? 'Choose a JPG, PNG, or WebP image.' : '';
+      field.setCustomValidity(error);
+      if (error) field.reportValidity();
+    });
+  </script>
 </body>
 </html>
