@@ -36,7 +36,7 @@ window.galleryItems = [
   ["Garden of the Gods","Gouache","landscape","Desert","desert-garden-of-the-gods.jpg"],
   ["Sage and Cottonwood","Pastel","landscape","Desert","desert-yellow-sage.jpg"],
   ["Ghost Ranch","Pastel","landscape","Desert","desert-red-cliffs.jpg"],
-  ["On the High Road to Taos","Pastel","landscape","Desert","desert-adobe-church.jpg"],
+  ["On the High Road to Taos","Pastel","landscape","Architecture","desert-adobe-church.jpg"],
   ["Twilight Passing Through the Sage","Pastel","landscape","Desert","desert-twilight-sage.jpg"],
   ["A Desert Storm Gathers Light","Oil","landscape","Desert","desert-storm-over-mesa.jpg"],
   ["Stream on the Way to Avalanche Lake, Glacier National Park","Pastel","landscape","Mountains & Rivers","forest-creek-golden.jpg"],
